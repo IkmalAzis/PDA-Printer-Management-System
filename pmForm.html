@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+ <html lang="en">
+<head>
+	<style>
+	table,td{
+	border:1px solid black;
+	height:50px;
+	
+	}
+	
+	td span{
+	 -ms-writing-mode: tb-rl;
+	-webkit-writing-mode: vertical-rl;
+	writing-mode: vertical-rl;
+	transform: rotate(180deg);
+	white-space: nowrap;
+	padding:30px;
+	}
+	
+	input[type=checkbox] {
+    transform: scale(2.0);
+	}
+	</style>
+    <script src=
+        "https://code.jquery.com/jquery-3.2.1.min.js">
+    </script>
+  
+    <script src=
+"https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"
+        type="text/javascript">
+    </script>
+      
+    <link rel="stylesheet" href=
+"https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  
+    <script src=
+"https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js">
+    </script>
+</head>
+  
+<body>
+	<form name=register method=POST action=pmProcessRegister.php>
+    <div class="container">
+        <h1>New Preventive Maintenance form </h1>
+		<br/>
+		<a href="pmMainPage.php" style="text-decoration:none; color: black"><button> Back</a></button>
+		<br/><br/>
+		
+        <div class="row">
+            <div class="col-xs-3">
+                <div class="form-group">
+                    <label>PDA ID</label>
+                    <input type='text' name="deviceID" 
+                        id='deviceID' class='form-control'
+                        placeholder='Enter PDA ID'
+                        onkeyup="GetDetail(this.value)" value="">
+                </div>
+            </div>
+			
+			<div class="col-xs-3">
+                <div class="form-group">
+                    <label> Staff ID:</label>
+                    <input type="text" name="no" 
+                        id="no" class="form-control"
+                        placeholder='Staff ID'
+                        value="">
+                </div>
+            </div>
+        </div>
+		
+		 <div class="row">
+            <div class="col-xs-5">
+                <div class="form-group">
+                    <label>Staff Name:</label>
+                    <input type="text" name="name" 
+                        id="name" class="form-control"
+                        placeholder='Staff Name'
+                        value="">
+                </div>
+            </div>
+        </div>
+		
+		<div class="row">
+            <div class="col-xs-3">
+                <div class="form-group">
+                    <label>PDA Serial Number:</label>
+                    <input type="text" name="pdaSN" 
+                        id="pdaSN" class="form-control"
+                        placeholder='PDA Serial Number'
+                        value="">
+                </div>
+            </div>
+			
+					
+			<div class="col-xs-3">
+                <div class="form-group">
+				<label>Date</label>
+				<input type="date" name="date" 
+				class="form-control" >
+				 </div>
+            </div>
+			
+		
+			
+			
+        </div>
+		
+    </div>
+    <script>
+  
+        // onkeyup event will occur when the user 
+        // release the key and calls the function
+        // assigned to this event
+        function GetDetail(str) {
+            if (str.length == 0) {
+				document.getElementById("pdaSN").value = "";
+                document.getElementById("name").value = "";
+                document.getElementById("no").value = "";
+				document.getElementById("printerSN").value = "";
+                return;
+            }
+            else {
+  
+                // Creates a new XMLHttpRequest object
+                var xmlhttp = new XMLHttpRequest();
+                xmlhttp.onreadystatechange = function () {
+  
+                    // Defines a function to be called when
+                    // the readyState property changes
+                    if (this.readyState == 4 && 
+                            this.status == 200) {
+                          
+                        // Typical action to be performed
+                        // when the document is ready
+                        var myObj = JSON.parse(this.responseText);
+  
+                        // Returns the response data as a
+                        // string and store this array in
+                        // a variable assign the value 
+                        // received to pda SN input field
+                          
+						  document.getElementById
+                            ("pdaSN").value = myObj[0];
+						  
+                        document.getElementById
+                            ("name").value = myObj[1];
+                          
+                        // Assign the value received to
+                        // staff no. input field
+                        document.getElementById(
+                            "no").value = myObj[2];
+						
+						 document.getElementById(
+                            "printerSN").value = myObj[3];
+                    }
+                };
+  
+                // xhttp.open("GET", "filename", true);
+                xmlhttp.open("GET", "pmProcess.php?deviceID=" + str, true);
+                  
+                // Sends the request to the server
+                xmlhttp.send();
+            }
+        }
+    </script>
+	<div class="container">
+	<table>
+	<tr>
+	<td width="5%" align="center">No</td>
+	<td width="70%">Activity</td>
+	<td width="10%" align="center"> Status </td>
+	</tr>
+	
+	<tr>
+	<td align="center"> 1 </td>
+	<td > Clean Body </td>
+	<td align="center"> 
+	<input name="cleanBodyPDA" type="hidden" value="No" >
+	<input name="cleanBodyPDA" type="checkbox"  value="Yes"> </td>
+	</tr>
+	
+	<tr>
+	<td align="center"> 2 </td>
+	<td> Check Battery Health & Condition </td>
+	<td align="center"> 
+	<input name="healthPDA" type="hidden" value="No" >
+	<input name="healthPDA" type="checkbox"  value="Yes"> </td>
+	</tr>
+	
+	<tr>
+	<td align="center"> 3 </td>
+	<td> Clean IR Port </br> <i> Used for communication with another Handheld Terminal</i> </td>
+	<td align="center"> 
+	<input name="irPortPDA" type="hidden" value="No" >
+	<input name="irPortPDA" type="checkbox"  value="Yes"> </td>
+	</tr>
+	
+	<tr>
+	<td align="center"> 4 </td>
+	<td> Clean Screen </td>
+	<td align="center"> 
+	<input name="cleanScreenPDA" type="hidden" value="No" >
+	<input name="cleanScreenPDA" type="checkbox"  value="Yes"> </td>
+	</tr>
+	
+	<tr>
+	<td align="center"> 5 </td>
+	<td> Reformat PDA  </br> <i> *Once in 4th quarter</i> </td>
+	<td align="center" > 
+	<input name="reformatPDA" type="hidden" value="No" >
+	<input name="reformatPDA" type="checkbox"  value="Yes"> </td>
+	</tr>
+	</table>
+	
+	<br/><br/>
+	
+	<table>
+	<tr>
+	<td> <span> Screen </span></td>
+	<td> <span> Battery PDA </span></td>
+	<td> <span> Body PDA </span></td>
+	<td> <span> Exsoskeleton </span></td>
+	<td> <span> Cradel/Adepter </span></td>
+	<td> <span> Memory Card </span></td>
+	<td> <span> USB Connector </span></td>
+	</tr>
+	
+	<tr>
+	<td align="center"><input type="number" name="screenPDA" min="0" max="1"></td>
+	<td align="center"><input type="number" name="battPDA" min="0" max="1"></td>
+	<td align="center"><input type="number" name="bodyPDA" min="0" max="1"></td>
+	<td align="center"><input type="number" name="skeleton" min="0" max="1"></td>
+	<td align="center"><input type="number" name="cradelAd" min="0" max="1"></td>
+	<td align="center"><input type="number" name="memorycard" min="0" max="1"></td>
+	<td align="center"><input type="number" name="usbConn" min="0" max="1"></td>
+	</tr>
+	</table>
+	<p style="color:red"> P/S Tandakann "1" pada PDA/Printer rosak. Tandakan "0" jika ok</p>
+	
+	<br/>
+	<b>Printer:</b>
+	
+	 <div class="row">
+            <div class="col-xs-5">
+                <div class="form-group">
+                    <label> Printer Serial Number: </label>
+                    <input type="text" name="printerSN" 
+                        id="printerSN" class="form-control"
+                        placeholder='Printer serial number'
+                        value="">
+                </div>
+            </div>
+        </div>
+	<br/>
+	
+	<table>
+	<tr>
+	<td width="5%" align="center">No</td>
+	<td width="70%">Activity</td>
+	<td width="10%" align="center"> Status </td>
+	</tr>
+	
+	<tr>
+	<td align="center"> 1 </td>
+	<td > Clean Bar Sensor </td>
+	<td align="center"> 
+	<input name="barSensor" type="hidden" value="No" >
+	<input name="barSensor" type="checkbox"  value="Yes"> </td>
+	</tr>
+	
+	<tr>
+	<td align="center"> 2 </td>
+	<td> Clean Gap Sensor </td>
+	<td align="center"> 
+	<input name="gapSensor" type="hidden" value="No" >
+	<input name="gapSensor" type="checkbox"  value="Yes"> </td>
+	</tr>
+	
+	<tr>
+	<td align="center"> 3 </td>
+	<td> Clean Print Head </td>
+	<td align="center"> 
+	<input name="printHead" type="hidden" value="No" >
+	<input name="printHead" type="checkbox"  value="Yes"> </td>
+	</tr>
+	
+	<tr>
+	<td align="center"> 4 </td>
+	<td> Clean Platern Roller </td>
+	<td align="center"> 
+	<input name="platernRoll" type="hidden" value="No" >
+	<input name="platernRoll" type="checkbox"  value="Yes"> </td>
+	</tr>
+	
+	<tr>
+	<td align="center"> 5 </td>
+	<td> CleanBody </td>
+	<td align="center" > 
+	<input name="bodyPrinter" type="hidden" value="No" >
+	<input name="bodyPrinter" type="checkbox"  value="Yes"> </td>
+	</tr>
+	
+	<tr>
+	<td align="center"> 6 </td>
+	<td style="padding-top:10px"> <i> Do Test Print: 
+		<br/>
+		<b> Battery Health: 
+			<input name="battHealth" type="text"></input></br>
+			Power On Cycle: 
+			<input name="powerCycle" type="text"></input></br>
+			Batter Cycle Count: 
+			<input name="battCycleCount" type="text"></input> </b> </i> <br/><br/> </td>
+	<td align="center" > 
+	<input name="testPrint" type="hidden" value="No" >
+	<input name="testPrint" type="checkbox"  value="Yes"> </td>
+	
+	</tr>
+	</table>
+	<br/>
+	
+	<table>
+	<tr>
+	<td> <span> Roller </span></td>
+	<td> <span> Sensor </span></td>
+	<td> <span> Battery</span></td>
+	<td> <span> Body </span></td>
+	<td> <span> Bag</span></td>
+	<td> <span> Adapter</span></td>
+	</tr>
+	
+	<tr>
+	<td align="center"><input type="number" name="rollerPM" min="0" max="1"></td>
+	<td align="center"><input type="number" name="sensorPM" min="0" max="1"></td>
+	<td align="center"><input type="number" name="battPM" min="0" max="1"></td>
+	<td align="center"><input type="number" name="bodyPM" min="0" max="1"></td>
+	<td align="center"><input type="number" name="bagPM" min="0" max="1"></td>
+	<td align="center"><input type="number" name="adaptPM" min="0" max="1"></td>
+	</tr>
+	</table>
+	<p style="color:red"> P/S Tandakann "1" pada PDA/Printer rosak. Tandakan "0" jika ok</p>
+	
+	</form>
+	<br/>
+	
+	Juruteknik(NSS) <br/> 
+	<div class="row">
+		<div class="col-xs-5">
+			<div class="form-group">
+			Name: 
+			<select name="jTeknik">
+			<option disabled selected value> -- select an option -- </option>
+			<option value="En Baha ">En Baha</option>
+			<option value="Mohd Taufik Bin Zulkarmain">En. Mohd Taufik Bin Zulkarmain</option>
+			<option value="Mohmad Radzi Md Isa">En. Mohmad Radzi Md Isa</option>
+			</select>
+			</div>
+		</div>
+	</div>
+	
+	Penyelia (NSS) <br/>
+	Name: En. Mohd Hanif b. Abu Bakar <br/>
+	<br/>
+	 
+	<input type = "submit" value = "Submit">
+	<input type = "reset" value = "Reset">
+	<br/>
+	<br/>
+
+	</div>
+</body>
+  
+</html>
