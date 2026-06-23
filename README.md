@@ -1,6 +1,6 @@
-# TNB PDA & Printing Penang 🔌
+# PDA & Printer Management System 🔌
 
-Sistem pengurusan pinjaman PDA dan printer untuk TNB Penang.
+A web-based equipment loan management system for PDA devices and printers — TNB Penang.
 
 ---
 
@@ -26,17 +26,17 @@ Sistem pengurusan pinjaman PDA dan printer untuk TNB Penang.
 
 ## ⚙️ Setup
 
-1. Clone repo ini:
+1. Clone this repository:
    ```bash
-   git clone https://github.com/username/TNB.git
+   git clone https://github.com/IkmalAzis/PDA-Printer-Management-System.git
    ```
 
-2. Copy file config:
+2. Copy the config file:
    ```bash
    cp config.example.php config.php
    ```
 
-3. Edit `config.php` dan isi credentials database kau:
+3. Edit `config.php` and fill in your database credentials:
    ```php
    define('DB_HOST', 'localhost');
    define('DB_USER', 'your_username');
@@ -44,26 +44,26 @@ Sistem pengurusan pinjaman PDA dan printer untuk TNB Penang.
    define('DB_NAME', 'masterlisttnb');
    ```
 
-4. Import database schema ke MySQL
+4. Import the database schema into MySQL
 
-5. Letakkan folder dalam `htdocs` (XAMPP) atau `www` (WAMP)
+5. Place the folder inside `htdocs` (XAMPP) or `www` (WAMP)
 
-6. Buka `login.php` dalam browser
+6. Open `login.php` in your browser
 
 ---
 
-## 📁 Struktur Projek
+## 📁 Project Structure
 
 ```
 TNB/
-├── config.php          ← credentials DB (tidak disertakan)
-├── config.example.php  ← template config
+├── config.php          ← DB credentials (not included in repo)
+├── config.example.php  ← config template
 ├── login.php
 ├── mainPage.php
-├── screenshots/        ← gambar untuk README
+├── screenshots/        ← images for README
 └── ...
 ```
 
 ---
 
-> ⚠️ File `config.php` tidak disertakan dalam repo ini atas sebab keselamatan. Gunakan `config.example.php` sebagai template.
+> ⚠️ `config.php` is not included in this repository for security reasons. Use `config.example.php` as a template.
