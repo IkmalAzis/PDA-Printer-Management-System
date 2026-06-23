@@ -108,7 +108,7 @@ div.left{
 <body>
 
 <?php
-$con=mysqli_connect("localhost","root","","masterlisttnb") or die("Error due to ".mysqli_connect_error());
+require_once 'config.php';
 
 $bothid = (isset($_POST['bothid']) ? $_POST['bothid'] : '');
 

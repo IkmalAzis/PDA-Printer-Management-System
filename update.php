@@ -75,7 +75,7 @@
 
 <?php
 
-    $conn=mysqli_connect("localhost","root","","masterlisttnb") or die("Error due to ".mysqli_connect_error());
+    require_once 'config.php';
     
     mysqli_select_db($conn,"masterlisttnb");
     $sql="SELECT * FROM list ";

@@ -5,7 +5,7 @@
 <body>
 <?php
 
-$con=mysqli_connect("localhost","root","","masterlisttnb") or die("Error due to ".mysqli_connect_error());
+require_once 'config.php';
 
 $no=$_POST["no"];
 $name=$_POST["name"];

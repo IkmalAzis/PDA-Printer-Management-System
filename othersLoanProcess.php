@@ -4,7 +4,7 @@
 $no = $_REQUEST['no'];
   
 // Database connection
-$con = mysqli_connect("localhost", "root", "", "masterlisttnb");
+require_once 'config.php';
   
 if ($no!== "") {
     $query = mysqli_query($con, "SELECT name,stesenName FROM list WHERE no='$no'");

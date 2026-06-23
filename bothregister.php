@@ -5,7 +5,7 @@
 <?php
 
  
- $masterlisttnb=mysqli_connect("localhost","root","","masterlisttnb") or die("Error due to".mysqli_connect_error());
+ require_once 'config.php';
  
  $orderD= "";
  $ssc= "";

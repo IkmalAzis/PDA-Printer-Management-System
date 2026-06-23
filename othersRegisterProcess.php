@@ -5,7 +5,7 @@
 <body>
 <?php
 
-$con=mysqli_connect("localhost","root","","masterlisttnb") or die("Error due to ".mysqli_connect_error());
+require_once 'config.php';
 
 $orderD=date('Y-m-d', strtotime($_POST['orderD']));
 $ssc=$_POST["ssc"];

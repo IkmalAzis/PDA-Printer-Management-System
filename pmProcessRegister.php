@@ -6,7 +6,7 @@
 <?php
 
 //make connections
-$con=mysqli_connect("localhost","root","","masterlisttnb") or die("Error due to ".mysqli_connect_error());
+require_once 'config.php';
 
 //get data from form
 $deviceID=$_POST["deviceID"];

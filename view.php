@@ -67,7 +67,7 @@
 <body>
 
 <?php
-$con=mysqli_connect("localhost","root","","masterlisttnb") or die("Error due to ".mysqli_connect_error());
+require_once 'config.php';
 
 $deviceID = (isset($_POST['deviceID']) ? $_POST['deviceID'] : '');
 

@@ -1,7 +1,7 @@
 <html>
 <body>
 <?php
-$con = mysqli_connect("localhost", "root", "ikmal", "masterlisttnb") or die("Cannot due to ".mysqli_connect_error());
+require_once 'config.php';
 
 $username = $_POST["username"];
 $password = $_POST["password"];

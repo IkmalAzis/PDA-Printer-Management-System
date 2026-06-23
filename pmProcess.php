@@ -4,7 +4,7 @@
 $deviceID = $_REQUEST['deviceID'];
   
 // Database connection
-$con = mysqli_connect("localhost", "root", "", "masterlisttnb");
+require_once 'config.php';
   
 if ($deviceID !== "") {
       

@@ -1,0 +1,11 @@
+# Database credentials - JANGAN upload ke GitHub
+config.php
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+*.swp
+*.swo
